@@ -68,7 +68,13 @@ def main():
     try:
         # Import here to avoid module import issues
         import requests
-        from src.claude_mcp import ClaudeMCP
+        
+        # Add current directory to path for imports
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        if current_dir not in sys.path:
+            sys.path.insert(0, current_dir)
+            
+        from claude_mcp import ClaudeMCP
         
         # Create a class to handle communication with MCP interface
         class MCPInterface:

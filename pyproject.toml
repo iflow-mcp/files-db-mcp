@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 packages = ["src"]
 
 [project]
-name = "files-db-mcp"
+name = "iflow-mcp_files-db-mcp"
 version = "0.1.0"
 description = "Vector database for software files with MCP interface"
 readme = "README.md"
@@ -27,6 +27,10 @@ dependencies = [
     "tqdm>=4.66.1",
     "numpy>=1.24.3",
 ]
+
+[project.scripts]
+files-db-mcp = "src.main:main"
+files-db-mcp-claude = "src.claude_mcp_server:main"
 
 [project.optional-dependencies]
 dev = [

@@ -13,7 +13,10 @@ import os
 from typing import Dict, Any, List, Optional
 import argparse
 
-from src.vector_search import VectorSearch
+try:
+    from src.vector_search import VectorSearch
+except ImportError:
+    from vector_search import VectorSearch
 
 logger = logging.getLogger("files-db-mcp.claude_mcp")
 
